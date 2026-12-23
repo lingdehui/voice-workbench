@@ -2,6 +2,7 @@
 param(
     [string]$RuntimeRoot = '',
     [string]$ModelArchive = '',
+    [ValidateSet('huggingface', 'modelscope')][string]$ModelSource = 'modelscope',
     [switch]$Cpu,
     [switch]$VerifyOnly
 )
@@ -54,6 +55,11 @@ if (-not $ModelArchive) {
 if ($ModelArchive) { $ModelArchive = [System.IO.Path]::GetFullPath($ModelArchive) }
 $taskBootstrapArgs = @{ RuntimeRoot = $RuntimeRoot; UseBundledSources = $true }
 if ($Cpu) { $taskBootstrapArgs.Cpu = $true }
+if (-not $ModelArchive) {
+    Write-Output 'No model ZIP found. The pinned downloader will verify existing models and download missing files.'
+    $taskBootstrapArgs.DownloadModels = $true
+    $taskBootstrapArgs.ModelSource = $ModelSource
+}
 & (Join-Path $PSScriptRoot 'bootstrap.ps1') @taskBootstrapArgs
 
 $taskConfigPath = Join-Path $taskRoot 'config/workbench.local.json'

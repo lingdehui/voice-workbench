@@ -20,4 +20,4 @@
 
 仓库保留固定版本的上游运行源码及原许可，二开修改保存在 `patches/`。模型、输出、个人素材与含密钥的本地配置不纳入源码提交。依赖锁文件按运行配置保存在 `config/`，实际环境与音质验证记录各自独立。
 
-从GitHub下载源码ZIP或克隆后，同样可用 `setup.cmd`。仍需另行提供模型ZIP，或按运行指南下载模型。对包内源码做了有意修改后，使用Python执行 `scripts/refresh_manifest.py` 更新源文件清单，再运行部署入口；发布时使用 `scripts/package_release.py` 重新生成部署包。
+从GitHub下载源码ZIP或克隆后，同样可用 `setup.cmd`。找到模型ZIP会校验并解压；没有模型ZIP时，调用固定版本下载器从ModelScope下载缺失文件，已有完整模型直接复用。可用 `-ModelSource huggingface` 切换来源。对包内源码做了有意修改后，使用Python执行 `scripts/refresh_manifest.py` 更新源文件清单，再运行部署入口；发布时使用 `scripts/package_release.py` 重新生成部署包。

@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "size": 2436,
-    "sha256": "46c04b8eed31a8ebd5de33e1262f50910f720fa0d12a7a26b92a6473b6009bf3"
+    "size": 2573,
+    "sha256": "3935a1e3d41065a5ad4959fdbbeb7a3ed326bca552ebf372d65c26039b079d3a"
   },
   {
     "path": ".gitignore",
@@ -51,8 +51,8 @@
   },
   {
     "path": "docs/任务接续.md",
-    "size": 10883,
-    "sha256": "7d5926e0420261bb32e0ae8c7aa35c2ef1fc788a226ec63fa6a5a596ffed2973"
+    "size": 11328,
+    "sha256": "b9184689aa9de6a40a2f6ed9e0e1fe504fb4298415f35debd1f7116857885c73"
   },
   {
     "path": "docs/实施方案.md",
@@ -61,13 +61,13 @@
   },
   {
     "path": "docs/实施状态.md",
-    "size": 3947,
-    "sha256": "50d17aa16b0805769f37c00985a2d3110ea2c5912eb6ed67174b0e81d49fc170"
+    "size": 4164,
+    "sha256": "a6a481c22566ee6061fdf50dcabba43be68a99339c481c8358ad9f8bc7755957"
   },
   {
     "path": "docs/开发日志.md",
-    "size": 17551,
-    "sha256": "1b30e0234719fd05a875cf7c3f11d48102ceed9ccd6d9b49f8f7d263ad18daac"
+    "size": 19176,
+    "sha256": "ea538789323348aab1dbefd350ec814ef97fddb16a4ba250a53a7e909d32cfdb"
   },
   {
     "path": "docs/文档约定.md",
@@ -81,8 +81,8 @@
   },
   {
     "path": "docs/运行指南.md",
-    "size": 9260,
-    "sha256": "86e7f5c53f9d2efe2cec75fae4497f9b4e1fcc96fad6bb770d9cb2ae4fafb7ec"
+    "size": 9409,
+    "sha256": "9f64fb692031ceb582c8f13d14bb3f82bb164c35e3207732eb6ef2347e0c39b8"
   },
   {
     "path": "docs/项目调研.md",
@@ -96,8 +96,8 @@
   },
   {
     "path": "scripts/deploy.ps1",
-    "size": 5018,
-    "sha256": "3b84b712605ef169a186bcfb71fd47d81bc63c8ad890c8a1666aa49cb628e85a"
+    "size": 5342,
+    "sha256": "4eaca263fb91bc2a68def4b3fc570704c563ab225cd7e1bde15462723074cf35"
   },
   {
     "path": "scripts/package_release.py",
