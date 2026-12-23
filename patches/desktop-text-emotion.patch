@@ -1,0 +1,25 @@
+--- a/desktop_webui.py
++++ b/desktop_webui.py
+@@ -867,7 +867,12 @@
+         action="store_true",
+         help="Reuse speaker conditioning only for implicit default emotion",
+     )
+-    parser.add_argument("--qwen_emo", action="store_true", help="Force QwenEmotion on low-VRAM GPUs")
++    qwen_emotion = parser.add_mutually_exclusive_group()
++    qwen_emotion.add_argument("--qwen_emo", action="store_true", help="Force QwenEmotion on low-VRAM GPUs")
++    qwen_emotion.add_argument(
++        "--no-qwen-emo", action="store_true",
++        help="Do not load the optional text-emotion model; audio/vector emotion control remains available",
++    )
+     parser.add_argument("--acceleration", choices=MODES, default="off", help="Optional acceleration mode")
+     parser.add_argument("--verbose", action="store_true")
+     parser.add_argument(
+@@ -8226,6 +8231,8 @@
+         args.precision,
+         args.reference_device,
+     )
++    if args.no_qwen_emo:
++        policy["use_qwen_emo"] = False
+     if policy["vram_gb"] is not None:
+         print(
+             f">> CUDA VRAM: {policy['vram_gb']:.1f} GB | "

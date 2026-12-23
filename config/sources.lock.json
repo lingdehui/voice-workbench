@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-12-23",
+  "selection_basis": "project_capability_not_development_machine_gpu",
+  "sources": [
+    {
+      "id": "index-official",
+      "role": "official_audio_baseline",
+      "repository": "https://github.com/index-tts/index-tts.git",
+      "commit": "d9e41aac89fd00b3d71497fddb287b7f24613712",
+      "directory": "vendor/index-tts-official",
+      "model": "IndexTeam/IndexTTS-2.5",
+      "model_revision": "c39ce5ba981572cb187443877ff559dfb246ce63",
+      "model_revision_note": "The 19 overlapping runtime files were compared with the pinned T8 bundle by object identity; both 2.5 implementations can share that verified complete bundle."
+    },
+    {
+      "id": "index-desktop",
+      "role": "product_base_reproduced_on_cpu",
+      "repository": "https://github.com/T8mars/indextts25-desktop-t8.git",
+      "commit": "9617315c125689e8fd605f27e90078856158eb98",
+      "directory": "vendor/indextts25-desktop",
+      "version": "0.26.5",
+      "model": "t8star/IndexTTS-2.5-Comfy",
+      "model_revision": "14166a7401f9f87f53770a1784390e8c0e9da15a",
+      "model_revision_note": "Includes official 2.5 weights plus auxiliary assets. All 26 runtime files are constrained by the pinned desktop_model_manifest.json sizes and SHA-256 values."
+    }
+  ]
+}

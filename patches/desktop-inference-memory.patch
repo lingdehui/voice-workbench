@@ -1,0 +1,53 @@
+diff --git a/indextts/utils/checkpoint.py b/indextts/utils/checkpoint.py
+--- a/indextts/utils/checkpoint.py
++++ b/indextts/utils/checkpoint.py
+@@ -19,10 +19,18 @@
+ import yaml
+ 
+ 
+-def load_checkpoint(model: torch.nn.Module, model_pth: str) -> dict:
+-    checkpoint = torch.load(model_pth, map_location='cpu')
++def load_checkpoint(model: torch.nn.Module, model_pth: str, *, memory_efficient: bool = False) -> dict:
++    load_options = {'mmap': True} if memory_efficient else {}
++    checkpoint = torch.load(model_pth, map_location='cpu', **load_options)
+     checkpoint = checkpoint['model'] if 'model' in checkpoint else checkpoint
+-    missing, unexpected = model.load_state_dict(checkpoint, strict=False)
++    # Inference can adopt mapped tensors directly instead of allocating a second
++    # full private copy. Training/default callers keep the original copy semantics.
++    missing, unexpected = model.load_state_dict(checkpoint, strict=False, assign=memory_efficient)
++    if memory_efficient:
++        unmaterialized = [name for name, value in list(model.named_parameters()) + list(model.named_buffers())
++                          if value.is_meta]
++        if unmaterialized:
++            raise RuntimeError(f"Checkpoint did not materialize model tensors: {unmaterialized[:10]}")
+     if missing:
+         print(f">> load_checkpoint: missing keys ({len(missing)}): {missing[:5]}{'...' if len(missing) > 5 else ''}")
+     if unexpected:
+diff --git a/indextts/infer_v2_5.py b/indextts/infer_v2_5.py
+--- a/indextts/infer_v2_5.py
++++ b/indextts/infer_v2_5.py
+@@ -200,9 +200,13 @@
+             self.qwen_emo = None
+             print(">> QwenEmotion not loaded (use_qwen_emo=False)")
+ 
+-        self.gpt = UnifiedVoice(**self.cfg.gpt, use_accel=self.use_accel, spk_cond_mode="campplus")
++        # The inference checkpoint supplies all parameters. Avoid first allocating
++        # and initializing another full GPT before adopting its mapped tensors.
++        from accelerate import init_empty_weights
++        with init_empty_weights(include_buffers=False):
++            self.gpt = UnifiedVoice(**self.cfg.gpt, use_accel=self.use_accel, spk_cond_mode="campplus")
+         self.gpt_path = os.path.join(self.model_dir, self.cfg.gpt_checkpoint)
+-        load_checkpoint(self.gpt, self.gpt_path)
++        load_checkpoint(self.gpt, self.gpt_path, memory_efficient=True)
+         if self.dtype is not None:
+             self.gpt = self.gpt.to(dtype=self.dtype)
+         self.gpt = self.gpt.to(self.device).eval()
+@@ -234,7 +238,7 @@
+             )
+             w2v_bert_dir = aux_paths["w2v_bert"]
+         self.extract_features = SeamlessM4TFeatureExtractor.from_pretrained(w2v_bert_dir, local_files_only=True)
+-        self.semantic_model = Wav2Vec2BertModel.from_pretrained(w2v_bert_dir, local_files_only=True)
++        self.semantic_model = Wav2Vec2BertModel.from_pretrained(w2v_bert_dir, local_files_only=True, low_cpu_mem_usage=True)
+         self.semantic_model = self.semantic_model.to(self.reference_device)
+         self.semantic_model.eval()
+         stat_mean_var = torch.load(os.path.join(self.model_dir, self.cfg.w2v_stat))

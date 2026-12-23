@@ -1,0 +1,39 @@
+{
+  "name": "t8star-aix-indextts-2-5-desktop",
+  "productName": "T8star-Aix · IndexTTS 2.5",
+  "version": "0.26.5",
+  "description": "Official-model-aligned IndexTTS 2.5 Windows desktop integration by Bilibili creator T8star-Aix",
+  "main": "src/main.js",
+  "author": "T8star-Aix",
+  "license": "SEE LICENSE IN ../LICENSE_ZH.txt",
+  "private": true,
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "npm run build:confucius && electron-forge package",
+    "package:tts": "electron-forge package",
+    "make": "npm run build:confucius && electron-forge make --targets @electron-forge/maker-zip",
+    "make:tts": "electron-forge make --targets @electron-forge/maker-zip",
+    "make:installer": "npm run build:confucius && electron-forge make --targets @electron-forge/maker-squirrel",
+    "build:update": "node scripts/build-update-package.js",
+    "build:runtime": "node scripts/build-runtime-package.js",
+    "build:confucius": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-confucius-component.ps1",
+    "release:runtime": "node scripts/build-runtime-package.js --publish",
+    "sign:model": "node scripts/sign-model-bundle.js",
+    "test:prune": "node scripts/test-prune-runtime.js",
+    "test:launcher": "node scripts/test-launcher-startup.js",
+    "test:profiles": "node scripts/test-runtime-profiles.js",
+    "test:diagnostics": "node scripts/test-diagnostic-report.js",
+    "test:updates": "node scripts/test-update-manager.js",
+    "verify:runtime": "node scripts/verify-runtime.js"
+  },
+  "dependencies": {
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@electron-forge/cli": "7.11.2",
+    "@electron-forge/maker-squirrel": "7.11.2",
+    "@electron-forge/maker-zip": "7.11.2",
+    "electron": "43.3.0"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "IndexTTS-2.5",
+  "quality_accepted": false,
+  "results": [
+    {
+      "sample": "energetic-demo.wav",
+      "request": {
+        "model": "indextts-2.5",
+        "input": "最后十秒！还有机会，稳住节奏！",
+        "voice": "激情解说",
+        "response_format": "wav",
+        "emotion_mode": "inherit",
+        "seed": 42,
+        "duration_factor": 1.0,
+        "text_normalization": true
+      },
+      "elapsed_seconds": 137.0983,
+      "duration_seconds": 3.1927437641723357,
+      "real_time_factor": 42.9406,
+      "device": "cpu"
+    },
+    {
+      "sample": "natural-demo.wav",
+      "request": {
+        "model": "indextts-2.5",
+        "input": "大家好，欢迎来到直播间。",
+        "voice": "自然口播",
+        "response_format": "wav",
+        "emotion_mode": "inherit",
+        "seed": 42,
+        "duration_factor": 1.0,
+        "text_normalization": true
+      },
+      "elapsed_seconds": 130.9142,
+      "duration_seconds": 3.308843537414966,
+      "real_time_factor": 39.565,
+      "device": "cpu"
+    },
+    {
+      "sample": "welcome-demo.wav",
+      "request": {
+        "model": "indextts-2.5",
+        "input": "大家好，欢迎来到直播间。",
+        "voice": "热情欢迎",
+        "response_format": "wav",
+        "emotion_mode": "inherit",
+        "seed": 42,
+        "duration_factor": 1.0,
+        "text_normalization": true
+      },
+      "elapsed_seconds": 119.7498,
+      "duration_seconds": 2.786394557823129,
+      "real_time_factor": 42.9766,
+      "device": "cpu"
+    }
+  ]
+}

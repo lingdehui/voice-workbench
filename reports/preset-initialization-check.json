@@ -1,0 +1,5 @@
+{
+  "custom_existing_voice_preserved": true,
+  "full_preset_inherits_existing_voice": true,
+  "repeated_seed_preserves_presets": true
+}

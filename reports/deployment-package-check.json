@@ -1,0 +1,17 @@
+{
+  "temporary_extraction": "C:\\Users\\l4259\\AppData\\Local\\Temp\\voice-release-verify-xtwqk7yt",
+  "checks": [
+    {
+      "case": "clean_source_package",
+      "passed": true
+    },
+    {
+      "case": "cpu_profile_lock_replacement",
+      "passed": true
+    },
+    {
+      "case": "modified_source_rejected",
+      "passed": true
+    }
+  ]
+}

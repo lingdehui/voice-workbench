@@ -1,0 +1,9 @@
+{
+  "model_dir": "D:\\ChatGPT\\voice-workbench\\models\\IndexTTS-2.5",
+  "check": "sha256",
+  "file_count": 26,
+  "missing": [],
+  "mismatched": [],
+  "elapsed_seconds": 40.85001649998594,
+  "passed": true
+}

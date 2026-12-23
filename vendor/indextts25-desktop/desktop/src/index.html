@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T8star-Aix · IndexTTS 2.5</title>
+    <link rel="stylesheet" href="styles.css?v=0.26.5" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-main">
+          <div class="badge">INDEXTTS 2.5 · DESKTOP 0.26.5</div>
+          <h1>T8star-Aix · IndexTTS 2.5</h1>
+          <p class="build-meta">
+            Desktop 0.26.5 · ComfyUI Node 0.23.1<br />
+            Core ee40fa7d · Model 14166a74
+          </p>
+        </div>
+        <div class="hero-copy">
+          <p class="subtitle">正式版权重 · 语速控制 · KV Cache 加速</p>
+          <p class="credit">整合制作：B站 @T8star-Aix</p>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="card status-card">
+          <div class="status-heading">
+            <div>
+              <span id="statusDot" class="status-dot"></span>
+              <strong id="statusText">正在检查运行环境…</strong>
+            </div>
+            <button id="openLogsButton" class="ghost">打开日志</button>
+          </div>
+
+          <div class="model-form">
+            <label for="modelPath">IndexTTS 2.5 模型目录</label>
+            <div class="path-row">
+              <input id="modelPath" type="text" readonly placeholder="请选择下载后的模型目录" />
+              <button id="chooseModelButton">选择目录</button>
+            </div>
+            <ul id="missingFiles" class="missing-files"></ul>
+
+            <section class="storage-card" aria-labelledby="storageTitle">
+              <div class="storage-heading">
+                <div>
+                  <strong id="storageTitle">存放目录（可放到非 C 盘）</strong>
+                  <p class="hint">修改后持久保存，下次启动继续使用。用户数据包含音色库、预设、任务、ASR 缓存和日志。</p>
+                </div>
+              </div>
+              <label for="outputPath">生成音频保存目录</label>
+              <div class="path-row storage-row">
+                <input id="outputPath" type="text" readonly />
+                <button id="chooseOutputButton" class="secondary">更改</button>
+                <button id="openOutputButton" class="ghost">打开</button>
+              </div>
+              <label for="dataPath">用户数据目录</label>
+              <div class="path-row storage-row">
+                <input id="dataPath" type="text" readonly />
+                <button id="chooseDataButton" class="secondary">更改</button>
+                <button id="openDataButton" class="ghost">打开</button>
+              </div>
+              <p class="hint storage-note">日志目录：<code id="logPath">等待读取…</code></p>
+            </section>
+
+            <div class="runtime-profile-card">
+              <label for="runtimeProfile">按显存一键运行方案（应用后仍可手动微调）</label>
+              <div class="profile-row">
+                <select id="runtimeProfile">
+                  <option value="recommended">自动推荐（检测本机 NVIDIA 显存）</option>
+                  <option value="low_vram">6–8GB 省显存</option>
+                  <option value="balanced">10–16GB 均衡</option>
+                  <option value="max_speed">16GB+ 速度优先</option>
+                  <option value="compatibility">稳定兼容 / 排错</option>
+                  <option value="custom">手动自定义</option>
+                </select>
+                <button id="applyRuntimeProfileButton" class="secondary">应用方案</button>
+              </div>
+              <p id="hardwareSummary" class="hardware-summary">正在检测显卡（只检测环境，不加载模型）…</p>
+              <p id="runtimeProfileHint" class="hint">自动推荐只填写下方选项，不会自动启动或加载模型。</p>
+            </div>
+
+            <details class="diagnostics-card advanced-card api-card" aria-labelledby="apiTitle">
+              <summary>
+                <span class="advanced-summary-copy">
+                  <strong id="apiTitle">本地 API 服务（OpenAI 兼容）</strong>
+                  <span id="apiSummary">默认仅本机访问；可供 SillyTavern、自动化脚本或任意 HTTP 客户端调用。</span>
+                </span>
+              </summary>
+              <div class="advanced-card-body">
+                <div class="api-grid">
+                  <label>
+                    固定端口
+                    <input id="apiPort" type="number" min="1" max="65535" value="7861" />
+                  </label>
+                  <label>
+                    默认音色（音色库名称或 ID，可留空）
+                    <input id="apiDefaultVoice" type="text" list="apiVoiceChoices" maxlength="120" placeholder="留空时每次请求必须填写 voice" />
+                    <datalist id="apiVoiceChoices"></datalist>
+                  </label>
+                </div>
+                <label for="apiKey">API Key（自动生成并保存在本机）</label>
+                <div class="path-row api-key-row">
+                  <input id="apiKey" type="password" readonly />
+                  <button id="copyApiKeyButton" class="ghost">复制 Key</button>
+                  <button id="copyApiExampleButton" class="ghost">复制调用示例</button>
+                </div>
+                <div class="api-options">
+                  <label class="checkbox-row" for="apiSaveHistory">
+                    <input id="apiSaveHistory" type="checkbox" checked />
+                    API 生成写入“生成历史”并保存到输出目录
+                  </label>
+                  <label class="checkbox-row" for="apiAllowLan">
+                    <input id="apiAllowLan" type="checkbox" />
+                    允许局域网访问（仅可信网络；必须携带 API Key）
+                  </label>
+                </div>
+                <label for="apiCorsOrigins">浏览器 CORS 来源（可选，逗号分隔；普通客户端无需填写）</label>
+                <input id="apiCorsOrigins" type="text" placeholder="例如：http://127.0.0.1:8000" />
+                <p class="hint api-endpoint">服务地址：<code id="apiEndpoint">http://127.0.0.1:7861</code> · 接口：<code>/v1/audio/speech</code> · 文档：<code>/docs</code></p>
+                <div class="diagnostics-actions api-actions">
+                  <button id="saveApiOptionsButton" class="secondary">保存 API 设置</button>
+                  <button id="startApiButton" class="primary">仅启动 API（留在本页）</button>
+                  <button id="openApiUiButton" class="secondary" disabled>打开语音界面</button>
+                  <button id="openApiDocsButton" class="ghost" disabled>打开接口文档</button>
+                  <button id="stopApiButton" class="ghost" disabled>停止 API</button>
+                </div>
+                <p class="hint">整合包 EXE 同级还提供“启动API服务.cmd / 查看API服务状态.cmd / 停止API服务.cmd”。CMD 使用内置 Python，前台窗口持续显示日志，关闭或按 Ctrl+C 即停止。</p>
+              </div>
+            </details>
+
+            <details class="diagnostics-card advanced-card manual-runtime-card" aria-labelledby="manualRuntimeTitle">
+              <summary>
+                <span class="advanced-summary-copy">
+                  <strong id="manualRuntimeTitle">手动高级运行设置</strong>
+                  <span>一键运行方案不合适时，再展开微调加速、精度和参考编码器。</span>
+                </span>
+              </summary>
+              <div class="advanced-card-body">
+                <label for="accelerationMode">可选加速模式（整合包已内置，默认关闭，失败自动回退）</label>
+                <select id="accelerationMode">
+                  <option value="off">关闭（最稳，零附加依赖）</option>
+                  <option value="auto_safe">自动安全（只用已具备的融合核）</option>
+                  <option value="bigvgan_cuda">BigVGAN CUDA 融合核</option>
+                  <option value="torch_compile">Torch Compile（已内置 Triton）</option>
+                  <option value="gpt_accel">GPT 加速（已内置 FlashAttention + Triton）</option>
+                  <option value="deepspeed">DeepSpeed FP16（Windows 兼容，手动选择）</option>
+                </select>
+                <p class="hint">轮子精确适配内置 Python 3.10 / torch 2.8.0+cu128；加速不会默认开启，不兼容时自动回退普通模式。</p>
+
+                <label for="precisionMode">GPT 精度（启动前选择）</label>
+                <select id="precisionMode">
+                  <option value="auto">自动（原生 BF16，旧显卡回退 FP16）</option>
+                  <option value="bfloat16">BF16（新显卡）</option>
+                  <option value="float16">FP16（旧显卡/低显存）</option>
+                  <option value="float32">FP32（兼容优先，显存最高）</option>
+                </select>
+
+                <label for="referenceDevice">参考编码器设备</label>
+                <select id="referenceDevice">
+                  <option value="auto">自动（低于 10GB 显存放到 CPU）</option>
+                  <option value="same">与主模型相同（首次参考更快）</option>
+                  <option value="cpu">CPU（节省约 2GB 常驻显存）</option>
+                </select>
+
+                <label class="checkbox-row" for="reuseDefaultEmotion">
+                  <input id="reuseDefaultEmotion" type="checkbox" />
+                  快速默认情感（没有独立情感输入时复用音色条件，可能轻微改变听感）
+                </label>
+                <p class="hint">推荐 6–8GB 显卡：精度“自动/FP16” + 参考编码器“CPU”；所有选项都在点击启动后才加载模型。</p>
+              </div>
+            </details>
+
+            <details class="diagnostics-card advanced-card" aria-labelledby="diagnosticsTitle">
+              <summary>
+                <span class="advanced-summary-copy">
+                  <strong id="diagnosticsTitle">加速环境预检</strong>
+                  <span>查看显卡、运行库和编译工具诊断；不会加载模型。</span>
+                </span>
+              </summary>
+              <div class="advanced-card-body">
+                <div class="diagnostics-actions">
+                  <button id="refreshDiagnosticsButton" class="ghost">重新检测</button>
+                  <button id="exportDiagnosticsButton" class="secondary">导出诊断报告</button>
+                </div>
+                <div id="diagnosticsVersions" class="diagnostics-versions">正在读取内置运行库版本…</div>
+                <div id="diagnosticsGrid" class="diagnostics-grid" aria-live="polite">
+                  <div class="diagnostic-item pending">正在检测；此过程不会加载 IndexTTS 模型。</div>
+                </div>
+                <p class="hint diagnostics-note">实际初始化失败会自动回退；启动后的真实生效模式请查看 WebUI“环境与可选加速”或启动日志。DeepSpeed 的 aio/cufile 可选扩展警告不代表语音推理失败。</p>
+              </div>
+            </details>
+
+            <details class="diagnostics-card advanced-card benchmark-card" aria-labelledby="benchmarkTitle">
+              <summary>
+                <span class="advanced-summary-copy">
+                  <strong id="benchmarkTitle">真实加速基准与推荐</strong>
+                  <span>主动运行后才加载模型并逐个实测可用模式。</span>
+                </span>
+              </summary>
+              <div class="advanced-card-body">
+                <div class="diagnostics-actions">
+                  <button id="runBenchmarkButton" class="secondary">开始真实基准</button>
+                  <button id="cancelBenchmarkButton" class="ghost" hidden>停止基准</button>
+                  <button id="applyBenchmarkButton" class="ghost" disabled>应用推荐</button>
+                </div>
+                <p id="benchmarkSummary" class="hint benchmark-summary">尚未运行真实基准。</p>
+                <div id="benchmarkResults" class="benchmark-results" aria-live="polite"></div>
+                <p class="hint diagnostics-note">推荐会优先选择接近最快、依赖更少的模式；不会自动启动服务或覆盖模型文件。</p>
+              </div>
+            </details>
+
+            <details class="diagnostics-card advanced-card update-card" aria-labelledby="updateTitle">
+              <summary>
+                <span class="advanced-summary-copy">
+                  <strong id="updateTitle">桌面自动更新与上游动态</strong>
+                  <span>签名检查桌面与运行库分层更新；模型继续从 Hugging Face 独立下载。</span>
+                </span>
+              </summary>
+              <div class="advanced-card-body">
+                <div class="diagnostics-actions">
+                  <button id="checkUpdatesButton" class="secondary">检查更新</button>
+                  <button id="openDesktopReleaseButton" class="ghost">桌面 Release</button>
+                  <button id="openOfficialButton" class="ghost">官方仓库</button>
+                  <button id="openNodeRepositoryButton" class="ghost">节点仓库</button>
+                </div>
+                <div class="update-preferences">
+                  <label class="toggle-row">
+                    <input id="autoCheckUpdates" type="checkbox" checked />
+                    <span>每天自动检查一次（仅提示）</span>
+                  </label>
+                  <label>
+                    更新通道
+                    <select id="updateChannel">
+                      <option value="stable">稳定版 stable</option>
+                      <option value="beta">测试版 beta</option>
+                    </select>
+                  </label>
+                </div>
+                <p id="updateSummary" class="hint update-summary">尚未检查。</p>
+                <div id="updateResults" class="update-results" aria-live="polite"></div>
+                <div id="updateProgressPanel" class="update-progress" hidden>
+                  <progress id="updateProgress" max="100" value="0"></progress>
+                  <span id="updateProgressText">尚未下载。</span>
+                </div>
+                <div class="diagnostics-actions update-install-actions">
+                  <button id="downloadUpdateButton" class="secondary" hidden>下载并校验更新</button>
+                  <button id="updateModelButton" class="secondary" hidden>下载并更新模型</button>
+                  <button id="cancelUpdateButton" class="ghost" hidden>取消下载</button>
+                  <button id="installUpdateButton" class="primary" hidden>退出并安装</button>
+                </div>
+              </div>
+            </details>
+
+            <section id="modelDownloadPanel" class="model-download-card" aria-live="polite" hidden>
+              <div class="model-download-heading">
+                <strong id="modelDownloadTitle">正在准备模型下载…</strong>
+                <span id="modelDownloadDetail">进度信息准备中…</span>
+              </div>
+              <progress id="modelDownloadProgress" max="100" value="0"></progress>
+              <p id="modelDownloadDisk" class="model-download-disk"></p>
+            </section>
+
+            <div class="actions">
+              <button id="startButton" class="primary" disabled>启动 IndexTTS 2.5</button>
+              <button id="downloadHuggingfaceButton" class="secondary">Hugging Face 自动下载／修复完整模型（推荐）</button>
+              <button id="downloadModelscopeButton" class="secondary">ModelScope 下载模型</button>
+              <button id="cancelDownloadButton" class="ghost" hidden>取消下载</button>
+            </div>
+          </div>
+          <div class="model-links">
+            模型约 10GB，与程序和运行库分开存放；点击上方按钮会自动下载、续传并校验，建议预留 20GB 空间。
+            <button id="modelscopeButton" class="link-button">打开 ModelScope 模型页</button>
+            <button id="huggingfaceButton" class="link-button">打开 Hugging Face 模型页</button>
+          </div>
+        </section>
+
+        <section class="card log-card">
+          <div class="log-title">启动日志</div>
+          <pre id="logOutput">等待启动…</pre>
+        </section>
+      </div>
+
+      <footer>
+        基于 Bilibili IndexTTS 2.5 · 非官方桌面整合版 · Python 与运行依赖已包含在应用中<br />
+        Desktop 0.26.5 · ComfyUI Node 0.23.1 · Core ee40fa7d · Model Bundle 1.0.0 / 14166a74<br />
+        启动器只检测模型，不会自动加载；请先选择精度、参考编码器与加速模式，再点击“启动 IndexTTS 2.5”
+      </footer>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>

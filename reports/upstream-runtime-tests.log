@@ -1,0 +1,14 @@
+..............................                                           [100%]
+============================== warnings summary ===============================
+D:\ChatGPT\voice-workbench\runtime\venv-cpu\lib\site-packages\websockets\legacy\__init__.py:6
+  D:\ChatGPT\voice-workbench\runtime\venv-cpu\lib\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_desktop_api.py::test_openai_compatible_speech_is_authenticated_and_persistent
+tests/test_desktop_api.py::test_native_async_job_reports_progress_and_downloads_result
+tests/test_desktop_api.py::test_openai_fixed_voice_alias_uses_configured_local_default
+  D:\ChatGPT\voice-workbench\runtime\venv-cpu\lib\site-packages\torchaudio\_backend\utils.py:337: UserWarning: In 2.9, this function's implementation will be changed to use torchaudio.save_with_torchcodec` under the hood. Some parameters like format, encoding, bits_per_sample, buffer_size, and ``backend`` will be ignored. We recommend that you port your code to rely directly on TorchCodec's encoder instead: https://docs.pytorch.org/torchcodec/stable/generated/torchcodec.encoders.AudioEncoder
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 4 warnings in 21.47s

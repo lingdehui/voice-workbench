@@ -1,0 +1,15 @@
+vendor/**/.git/
+vendor/index-tts/
+downloads/
+models/
+outputs/
+userdata/
+.runtime/
+.venv/
+__pycache__/
+*.pyc
+.env
+config/workbench.local.json
+reports/
+assets/index-demo/
+vendor/**/.source-restore.json

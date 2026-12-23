@@ -1,0 +1,50 @@
+Restoring 335 pinned files into C:\Users\l4259\Documents\ChatGPT\test\vendor\index-tts-official
+25/335; failures=0
+50/335; failures=0
+75/335; failures=0
+100/335; failures=0
+125/335; failures=0
+150/335; failures=0
+175/335; failures=0
+200/335; failures=0
+225/335; failures=0
+250/335; failures=0
+275/335; failures=0
+300/335; failures=0
+325/335; failures=0
+335/335; failures=0
+Source restoration complete; 335 files matched pinned Git blobs; 0 local changes preserved.
+Restoring 381 pinned files into C:\Users\l4259\Documents\ChatGPT\test\vendor\indextts25-desktop
+25/381; failures=0
+50/381; failures=0
+75/381; failures=0
+100/381; failures=0
+125/381; failures=0
+150/381; failures=0
+175/381; failures=0
+200/381; failures=0
+225/381; failures=0
+250/381; failures=0
+275/381; failures=0
+300/381; failures=0
+325/381; failures=0
+350/381; failures=0
+375/381; failures=0
+381/381; failures=0
+Source restoration complete; 374 files matched pinned Git blobs; 7 local changes preserved.
+Python 3.10.22 is already installed
+Uninstalled 5 packages in 12.58s
+ - iniconfig==2.3.1
+ - pluggy==1.7.0
+ - pytest==9.2.0
+ - tomli==2.5.0
+ - torch==2.8.0+cpu (from file:///D:/ChatGPT/voice-workbench/runtime/wheels/torch-2.8.0+cpu-cp310-cp310-win_amd64.whl)
+Using Python 3.10.22 environment at: D:\ChatGPT\voice-workbench\runtime\venv-cpu
+Resolved 1 package in 31ms
+Prepared 1 package in 42.30s
+Installed 1 package in 13.38s
+ + torch==2.8.0+cpu (from file:///D:/ChatGPT/voice-workbench/runtime/wheels/torch-2.8.0+cpu-cp310-cp310-win_amd64.whl)
+本地配置已准备：C:\Users\l4259\Documents\ChatGPT\test\config\workbench.local.json。API Key 保存在该文件，未输出。
+配置内相对路径均基于配置文件所在目录；再次 init 会保留已有设置和 Key。
+Runtime imports OK
+Setup completed. Use scripts/workbench.ps1 status, seed-voices, then serve.

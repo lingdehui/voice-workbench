@@ -1,0 +1,16 @@
+test_actual_upstream_parser_rejects_conflicting_emotion_flags (test_workbench.WorkbenchTests) ... ok
+test_bad_wav_is_not_saved_as_success (test_workbench.WorkbenchTests) ... ok
+test_http_error_redacts_echoed_key (test_workbench.WorkbenchTests) ... ok
+test_init_keeps_custom_paths_and_key (test_workbench.WorkbenchTests) ... ok
+test_invalid_port_and_uninitialized_key_are_rejected (test_workbench.WorkbenchTests) ... ok
+test_model_status_distinguishes_missing_and_wrong_size (test_workbench.WorkbenchTests) ... ok
+test_old_configs_keep_auto_and_unknown_emotion_mode_is_rejected (test_workbench.WorkbenchTests) ... ok
+test_paths_do_not_depend_on_working_directory (test_workbench.WorkbenchTests) ... ok
+test_real_http_wav_and_metadata_do_not_store_key (test_workbench.WorkbenchTests) ... ok
+test_serve_passes_key_in_environment_not_command (test_workbench.WorkbenchTests) ... ok
+test_text_emotion_modes_are_accepted_by_actual_upstream_parser (test_workbench.WorkbenchTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.038s
+
+OK

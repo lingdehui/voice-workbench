@@ -1,0 +1,25 @@
+diff --git a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -29,6 +29,7 @@
+   # WARNING: Ensure that you don't have a local `uv.toml` which overrides PyPI
+   # while generating the lockfile: https://github.com/astral-sh/uv/issues/15741
+   "accelerate==1.8.1",
++  "av>=14,<18",
+   "cn2an==0.5.22",
+   "cython==3.0.7",
+   "descript-audiotools==0.7.2",
+diff --git a/desktop/package.json b/desktop/package.json
+--- a/desktop/package.json
++++ b/desktop/package.json
+@@ -10,7 +10,9 @@
+   "scripts": {
+     "start": "electron-forge start",
+     "package": "npm run build:confucius && electron-forge package",
+-    "make": "npm run build:confucius && electron-forge make --targets @electron-forge/maker-zip",
++    "package:tts": "electron-forge package",
++    "make": "npm run build:confucius && electron-forge make --targets @electron-forge/maker-zip",
++    "make:tts": "electron-forge make --targets @electron-forge/maker-zip",
+     "make:installer": "npm run build:confucius && electron-forge make --targets @electron-forge/maker-squirrel",
+     "build:update": "node scripts/build-update-package.js",
+     "build:runtime": "node scripts/build-runtime-package.js",

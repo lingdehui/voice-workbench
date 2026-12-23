@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_dir": "../vendor/indextts25-desktop",
+  "model_dir": "../models/IndexTTS-2.5",
+  "data_dir": "../userdata/workbench",
+  "output_dir": "../outputs/workbench",
+  "references_dir": "../references",
+  "python_executable": "../vendor/indextts25-desktop/.venv/Scripts/python.exe",
+  "host": "127.0.0.1",
+  "port": 7861,
+  "precision": "auto",
+  "acceleration": "off",
+  "reference_device": "auto",
+  "text_emotion_model": "off",
+  "default_voice": "激情解说",
+  "request_timeout_seconds": 600,
+  "api_key": ""
+}

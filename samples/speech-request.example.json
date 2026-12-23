@@ -1,0 +1,13 @@
+{
+  "model": "indextts-2.5",
+  "input": "最后十秒！还有机会，稳住节奏！让我们一起期待最后的结果！",
+  "voice": "激情解说",
+  "language": "ZH",
+  "response_format": "wav",
+  "emotion_mode": "vector",
+  "emotion_vector": [0.45, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 0.1],
+  "emotion_strength": 0.65,
+  "seed": 42,
+  "duration_factor": 1.0,
+  "text_normalization": true
+}

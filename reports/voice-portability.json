@@ -1,0 +1,21 @@
+{
+  "bundle": "D:\\ChatGPT\\voice-workbench\\outputs\\starter-voices.t8voice.zip",
+  "profiles": [
+    {
+      "name": "激情解说",
+      "emotion_mode": "vector",
+      "audio_present": true
+    },
+    {
+      "name": "热情欢迎",
+      "emotion_mode": "vector",
+      "audio_present": true
+    },
+    {
+      "name": "自然口播",
+      "emotion_mode": "speaker",
+      "audio_present": true
+    }
+  ],
+  "result": "passed"
+}

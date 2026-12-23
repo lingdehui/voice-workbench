@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "1.0.0",
+  "publishedAt": "2026-08-29T00:00:00Z",
+  "minimumDesktopVersion": "0.19.1",
+  "minimumNodeVersion": "0.18.0",
+  "totalSize": 8290973742,
+  "codeRepository": "index-tts/index-tts",
+  "codeRevision": "ee40fa7d6c6b8a2c7f06105f9f1e65775b74868c",
+  "modelRepository": "t8star/IndexTTS-2.5-Comfy",
+  "modelRevision": "14166a7401f9f87f53770a1784390e8c0e9da15a",
+  "modelScopeRepository": "IndexTeam/IndexTTS-2.5",
+  "modelScopeRevision": "master",
+  "files": {
+    "config.yaml": {
+      "size": 2860,
+      "sha256": "18adf417be3e8f5e2e48e30f7420c719170a6870619436250f360d626877870e"
+    },
+    "bpe.model": {
+      "size": 475997,
+      "sha256": "b2a5ce8090d32da3642cc4f81fdc996376bc6dd3f4cd5e3d165f71120d9f2bc8",
+      "modelScopeRepository": "IndexTeam/IndexTTS-2"
+    },
+    "gpt.pth": {
+      "size": 3259599833,
+      "sha256": "43a8f4c30eccdf201958d3b9713511482c19d56dc20b0b1c4ee1e6b080b19d85"
+    },
+    "codec.pth": {
+      "size": 607290935,
+      "sha256": "d15cbed16a40f478438c961fb043f68dfa6353bf56c966761315db3433e9722c"
+    },
+    "s2mel.pth": {
+      "size": 414908601,
+      "sha256": "9b1b0003fc189c94cc349758d7ebc25f903b7eb2de4602879959cc64ce816456"
+    },
+    "feat1.pt": {
+      "size": 57170,
+      "sha256": "f219cb447d80216ba615666da2ff8d63ac544eee26657f3a7b278692bf7a67c4"
+    },
+    "feat2.pt": {
+      "size": 374866,
+      "sha256": "9c4292e96dee535aea9a6206e9a0c856dd578dde9212acdb16dd3ada4d12bf80"
+    },
+    "wav2vec2bert_stats.pt": {
+      "size": 9343,
+      "sha256": "c9c176c2b8850ab2e3ba828bbfa969deaf4566ce55db5f2687b8430b87526ad2"
+    },
+    "multilingual_zh_ja_yue_char_del.tiktoken": {
+      "size": 907395,
+      "sha256": "747979631e813193436aabcff7c1c235d37de8097b71c563ec8b63b7a515c718"
+    },
+    "qwen0.6bemo4-merge/model.safetensors": {
+      "size": 1192135096,
+      "sha256": "11293257a8df593c154a8ecd5fc039f3076de35411e35f06d41b471e136f6641"
+    },
+    "qwen0.6bemo4-merge/added_tokens.json": {
+      "size": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    "qwen0.6bemo4-merge/chat_template.jinja": {
+      "size": 550,
+      "sha256": "a13337ea164ac47b2c1e644b6338d5e7e91cdcb58218511899c083112472730c"
+    },
+    "qwen0.6bemo4-merge/generation_config.json": {
+      "size": 117,
+      "sha256": "6453260cdb41552215d87400ab399a760f25509ec2860ceb07817b195651626d"
+    },
+    "qwen0.6bemo4-merge/merges.txt": {
+      "size": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "qwen0.6bemo4-merge/Modelfile": {
+      "size": 360,
+      "sha256": "986c18655a26bbbdeb486a9478c8653925c7db7111d6cf20c9991b348853cb95"
+    },
+    "qwen0.6bemo4-merge/special_tokens_map.json": {
+      "size": 616,
+      "sha256": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9"
+    },
+    "qwen0.6bemo4-merge/tokenizer.json": {
+      "size": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "qwen0.6bemo4-merge/tokenizer_config.json": {
+      "size": 5433,
+      "sha256": "147bae7844ddfb8767c1f9cc0f505d4a26839bd6fbb0656d6d6bc17c82e9108a"
+    },
+    "qwen0.6bemo4-merge/vocab.json": {
+      "size": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "qwen0.6bemo4-merge/config.json": {
+      "size": 727,
+      "sha256": "2e04bc223dfb548dde52faebe2a819964523ff749cbe26467c49380aa371594f"
+    },
+    "hf_cache/w2v-bert-2.0/config.json": {
+      "size": 1874,
+      "sha256": "f5572bd5998b68182e9c328a43127ed21fed687f6910497136b91a4e3b0e3675",
+      "group": "auxiliary",
+      "sourceRepository": "facebook/w2v-bert-2.0",
+      "sourceRevision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b"
+    },
+    "hf_cache/w2v-bert-2.0/model.safetensors": {
+      "size": 2322063736,
+      "sha256": "eb890c9660ed6e3414b6812e27257b8ce5454365d5490d3ad581ea60b93be043",
+      "group": "auxiliary",
+      "sourceRepository": "facebook/w2v-bert-2.0",
+      "sourceRevision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b"
+    },
+    "hf_cache/w2v-bert-2.0/preprocessor_config.json": {
+      "size": 275,
+      "sha256": "8e6281aad64f97e40534135a59dcc5d33571efae376f2a25adf5551951897ab4",
+      "group": "auxiliary",
+      "sourceRepository": "facebook/w2v-bert-2.0",
+      "sourceRevision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b"
+    },
+    "hf_cache/campplus_cn_common.bin": {
+      "size": 28036335,
+      "sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8",
+      "group": "auxiliary",
+      "sourceRepository": "funasr/campplus",
+      "sourceRevision": "e4b6ede7ce16997aff4ae69fbca1f0175e2afede"
+    },
+    "hf_cache/bigvgan/config.json": {
+      "size": 1405,
+      "sha256": "88a1f47acf747db0b21e97a389d838566147f7a5464583ff5c8d819d870f03ee",
+      "group": "auxiliary",
+      "sourceRepository": "nvidia/bigvgan_v2_22khz_80band_256x",
+      "sourceRevision": "633ff708ed5b74903e86ff1298cf4a98e921c513"
+    },
+    "hf_cache/bigvgan/bigvgan_generator.pt": {
+      "size": 449228171,
+      "sha256": "e95ba25972d3de0628d99cd156e9315a9c018899bf739988959ebe3544080ced",
+      "group": "auxiliary",
+      "sourceRepository": "nvidia/bigvgan_v2_22khz_80band_256x",
+      "sourceRevision": "633ff708ed5b74903e86ff1298cf4a98e921c513"
+    }
+  }
+}
